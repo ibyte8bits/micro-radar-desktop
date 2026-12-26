@@ -116,7 +116,7 @@ class AircraftTable(tk.Frame):
             rowheight=22,
             borderwidth=0,
             relief="flat",
-            font=("DejaVu Sans Mono", 9),
+            font=(theme.FONT_MONO, 9),
         )
         style.configure(
             "Radar.Treeview.Heading",
@@ -124,7 +124,7 @@ class AircraftTable(tk.Frame):
             foreground=theme.ACCENT,
             relief="flat",
             borderwidth=0,
-            font=("DejaVu Sans Mono", 9, "bold"),
+            font=(theme.FONT_MONO, 9, "bold"),
         )
         style.map(
             "Radar.Treeview",
@@ -465,14 +465,14 @@ class RadarApp(tk.Tk):
             text="Flight Tracker",
             bg=theme.BG,
             fg=theme.ACCENT,
-            font=("DejaVu Sans", 18, "bold"),
+            font=(theme.FONT_UI, 18, "bold"),
         ).pack(anchor="w")
         tk.Label(
             title_box,
             text="micro-radar  ·  inspired by micro-radar-CYD",
             bg=theme.BG,
             fg=theme.TEXT_DIM,
-            font=("DejaVu Sans", 9),
+            font=(theme.FONT_UI, 9),
         ).pack(anchor="w")
 
         controls = tk.Frame(header, bg=theme.BG)
@@ -558,7 +558,7 @@ class RadarApp(tk.Tk):
             text="Nearby aircraft",
             bg=theme.PANEL,
             fg=theme.ACCENT,
-            font=("DejaVu Sans", 11, "bold"),
+            font=(theme.FONT_UI, 11, "bold"),
             anchor="w",
             padx=8,
             pady=6,
@@ -574,7 +574,7 @@ class RadarApp(tk.Tk):
             text="Selected flight",
             bg=theme.PANEL_ALT,
             fg=theme.ACCENT,
-            font=("DejaVu Sans", 10, "bold"),
+            font=(theme.FONT_UI, 10, "bold"),
             anchor="w",
         ).pack(fill="x")
         self.details_var = tk.StringVar(value="Click an aircraft on the radar or in the table.")
@@ -585,7 +585,7 @@ class RadarApp(tk.Tk):
             fg=theme.TEXT,
             justify="left",
             anchor="nw",
-            font=("DejaVu Sans Mono", 9),
+            font=(theme.FONT_MONO, 9),
             wraplength=400,
         )
         self.details_label.pack(fill="x", pady=(4, 0))
@@ -597,7 +597,7 @@ class RadarApp(tk.Tk):
             fg=theme.TEXT_DIM,
             justify="left",
             anchor="w",
-            font=("DejaVu Sans", 8),
+            font=(theme.FONT_UI, 8),
         ).pack(fill="x", pady=(6, 0))
         self.flightaware_btn = tk.Button(
             details,
@@ -624,7 +624,7 @@ class RadarApp(tk.Tk):
             ("<30k", "#4ad2ff"),
             ("30k+", "#d28cff"),
         ):
-            tk.Label(legend, text="● " + label, bg=theme.PANEL, fg=color, font=("DejaVu Sans", 8)).pack(
+            tk.Label(legend, text="● " + label, bg=theme.PANEL, fg=color, font=(theme.FONT_UI, 8)).pack(
                 side="left", padx=3
             )
 
@@ -636,7 +636,7 @@ class RadarApp(tk.Tk):
             anchor="w",
             padx=10,
             pady=5,
-            font=("DejaVu Sans Mono", 9),
+            font=(theme.FONT_MONO, 9),
         )
         self.status.pack(fill="x", side="bottom")
 

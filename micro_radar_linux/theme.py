@@ -1,5 +1,21 @@
 """Dark radar colour palette inspired by micro-radar-CYD."""
 
+from __future__ import annotations
+
+import sys
+
+
+def fonts_for_platform(platform: str) -> tuple[str, str]:
+    """Return (UI, monospace) font family names for a sys.platform value."""
+    if platform == "win32":
+        return "Segoe UI", "Consolas"
+    if platform == "darwin":
+        return "Helvetica Neue", "Menlo"
+    return "DejaVu Sans", "DejaVu Sans Mono"
+
+
+FONT_UI, FONT_MONO = fonts_for_platform(sys.platform)
+
 BG = "#020805"
 PANEL = "#07140c"
 PANEL_ALT = "#0b1c12"
