@@ -59,7 +59,7 @@ the home point with `--lat` / `--lon`, or edit the coordinates in Settings.
 | `--radius` | Range in NM, or km when `--units metric` |
 | `--source` | `auto`, `opensky`, `adsb.lol`, `airplanes.live`, `demo` |
 | `--credentials` | OpenSky `credentials.json` (`clientId` / `clientSecret`) |
-| `--units` | `aviation` (ft/kt/NM) or `metric` (m/km/h/km) |
+| `--units` | `aviation` (default: ft/kt/NM) or `metric` (m/km/h/km) |
 | `--interval` | Poll seconds |
 | `--fullscreen` | Start fullscreen (`F11` toggles) |
 | `--demo` | Simulated Portland traffic, works offline |
@@ -123,9 +123,11 @@ python3 -m unittest discover -s tests -v
 
 ## Attribution
 
-- Inspired by the HackerBox 131 Micro Radar project. This repository is a
-  clean-room Python/Tkinter rewrite for the Linux desktop. Credit for the
-  original micro-radar firmware: Anthony Sturdy.
+- Inspired by the HackerBox 131 Micro Radar project from
+  [HackerBoxes](https://hackerboxes.com). See the
+  [HackerBox 0131: Amberjack Instructable](https://www.instructables.com/HackerBox-0131-Amberjack/).
+  This repository is a clean-room Python/Tkinter rewrite for the Linux desktop.
+  Credit for the original micro-radar firmware: Anthony Sturdy.
 - Live ADS-B aircraft data from [adsb.lol](https://adsb.lol), licensed under
   the Open Database License (ODbL).
 - Free fallback route data from [adsbdb.com](https://www.adsbdb.com), and

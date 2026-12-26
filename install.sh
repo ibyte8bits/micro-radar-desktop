@@ -54,6 +54,8 @@ rm -rf "${SHARE_DIR}/micro_radar_linux"
 cp -a "${ROOT}/micro_radar_linux" "${SHARE_DIR}/"
 cp -a "${ROOT}/micro_radar.py" "${SHARE_DIR}/micro_radar.py"
 chmod 755 "${SHARE_DIR}/micro_radar.py"
+cp -a "${ROOT}/share/micro-radar.svg" "${SHARE_DIR}/micro-radar.svg"
+chmod 644 "${SHARE_DIR}/micro-radar.svg"
 
 cat > "${BIN_DIR}/micro-radar" <<EOF
 #!/usr/bin/env bash
@@ -63,8 +65,12 @@ EOF
 chmod 755 "${BIN_DIR}/micro-radar"
 
 if [[ "${DESKTOP}" -eq 1 ]]; then
-  mkdir -p "${APP_DIR}"
-  sed "s|^Exec=micro-radar|Exec=${BIN_DIR}/micro-radar|" \
+  ICON_DIR="${PREFIX}/share/icons/hicolor/scalable/apps"
+  mkdir -p "${APP_DIR}" "${ICON_DIR}"
+  cp -a "${ROOT}/share/micro-radar.svg" "${ICON_DIR}/micro-radar.svg"
+  chmod 644 "${ICON_DIR}/micro-radar.svg"
+  sed -e "s|^Exec=micro-radar|Exec=${BIN_DIR}/micro-radar|" \
+      -e "s|^Icon=micro-radar|Icon=${SHARE_DIR}/micro-radar.svg|" \
     "${ROOT}/share/micro-radar.desktop" > "${APP_DIR}/micro-radar.desktop"
   chmod 644 "${APP_DIR}/micro-radar.desktop"
   if command -v update-desktop-database >/dev/null 2>&1; then
