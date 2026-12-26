@@ -139,6 +139,12 @@ class ConfigTests(unittest.TestCase):
             self.assertFalse(cfg["_save"])
             self.assertFalse(path.exists())
 
+    def test_help_formats_platform_config_paths(self):
+        help_text = build_arg_parser().format_help()
+        self.assertIn("%APPDATA%", help_text)
+        self.assertIn("Application Support", help_text)
+        self.assertIn("~/.config/micro-", help_text)
+
     def test_invalid_file_falls_back_to_defaults(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "config.json"

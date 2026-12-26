@@ -3,12 +3,11 @@
 from __future__ import annotations
 
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Dict, Optional
 
-from .config import config_dir
+from .config import config_dir, restrict_owner_permissions
 
 FLIGHTAWARE_MONTHLY_LIMIT = 1000
 
@@ -51,10 +50,7 @@ class UsageCounter:
         tmp_path = self.path.with_suffix(".json.tmp")
         tmp_path.write_text(json.dumps(counts, indent=2) + "\n", encoding="utf-8")
         tmp_path.replace(self.path)
-        try:
-            os.chmod(self.path, 0o600)
-        except OSError:
-            pass
+        restrict_owner_permissions(self.path)
 
     def current(self) -> int:
         return int(self._read().get(self.month_key(), 0))

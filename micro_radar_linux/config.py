@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -47,11 +48,32 @@ DEFAULTS: Dict[str, Any] = {
 }
 
 
+def _is_windows() -> bool:
+    return os.name == "nt" or sys.platform == "win32"
+
+
 def config_dir() -> Path:
     xdg = os.environ.get("XDG_CONFIG_HOME")
     if xdg:
         return Path(xdg).expanduser() / APP_DIR_NAME
+    if _is_windows():
+        appdata = str(os.environ.get("APPDATA") or "").strip()
+        if appdata:
+            return Path(appdata) / APP_DIR_NAME
+        return Path.home() / "AppData" / "Roaming" / APP_DIR_NAME
+    if sys.platform == "darwin":
+        return Path.home() / "Library" / "Application Support" / APP_DIR_NAME
     return Path.home() / ".config" / APP_DIR_NAME
+
+
+def restrict_owner_permissions(path: Path) -> None:
+    """Apply owner-only mode on POSIX. Windows keeps user-profile ACLs."""
+    if os.name != "posix":
+        return
+    try:
+        os.chmod(path, 0o600)
+    except OSError:
+        pass
 
 
 def config_path() -> Path:
@@ -144,10 +166,7 @@ def save_config(config: Dict[str, Any], path: Optional[Path] = None) -> Path:
     tmp_path = file_path.with_suffix(".json.tmp")
     tmp_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     tmp_path.replace(file_path)
-    try:
-        os.chmod(file_path, 0o600)
-    except OSError:
-        pass
+    restrict_owner_permissions(file_path)
     return file_path
 
 
@@ -155,7 +174,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="micro-radar",
         description=(
-            "Linux desktop flight tracker inspired by the HackerBox 131 "
+            "Desktop flight tracker inspired by the HackerBox 131 "
             "micro-radar-CYD project."
         ),
     )
@@ -189,7 +208,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--config",
-        help="Alternate config file path (default: ~/.config/micro-radar-linux/config.json)",
+        help=(
+            "Alternate config file path (default: ~/.config/micro-radar-linux/config.json "
+            "on Linux, %%APPDATA%%\\micro-radar-linux\\config.json on Windows, "
+            "~/Library/Application Support/micro-radar-linux/config.json on macOS)"
+        ),
     )
     parser.add_argument(
         "--no-save",

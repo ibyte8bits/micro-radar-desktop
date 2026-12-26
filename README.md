@@ -1,10 +1,17 @@
-# Micro Radar Linux
+# Micro Radar Desktop
 
-Micro Radar Linux is a lightweight native Linux desktop ADS-B flight radar
-scope written in Python and Tkinter. It draws a classic radar display on a
-normal monitor or a Raspberry Pi screen, with altitude color-coded aircraft,
-a rotating sweep, and a nearby-traffic table. No SDR dongle is required:
-live positions come from public ADS-B network APIs.
+Micro Radar Desktop is a lightweight native desktop ADS-B flight radar
+scope for Linux, Windows, and macOS, written in Python and Tkinter. It
+draws a classic radar display on a normal monitor or a Raspberry Pi
+screen, with altitude color-coded aircraft, a rotating sweep, and a
+nearby-traffic table. No SDR dongle is required: live positions come
+from public ADS-B network APIs.
+
+The GitHub repository is
+[`ibyte8bits/micro-radar-desktop`](https://github.com/ibyte8bits/micro-radar-desktop).
+Existing installs keep the Python package `micro_radar_linux`, the
+`micro_radar.py` / `micro-radar` commands, and the `micro-radar-linux`
+config directory.
 
 Select a flight on the scope or in the table to look up origin and
 destination airports. Lookups use free route sources by default. An optional
@@ -25,12 +32,29 @@ Copyright (C) 2026 Ken Stephens
 ## Requirements
 
 - Python 3.10–3.14
+- No SDR hardware
+
+### Linux
+
 - `tkinter` and `requests` (install distro packages such as `python3-tk` and
   `python3-requests` if they are missing)
 - No extra pip packages
-- No SDR hardware
+
+### Windows
+
+- Python 3.10+ from [python.org](https://www.python.org/downloads/) includes
+  Tkinter
+- Install `requests` with `pip install requests`
+
+### macOS
+
+- Python 3.10+ from [python.org](https://www.python.org/downloads/) (includes
+  Tkinter) or Homebrew (`brew install python-tk`)
+- Install `requests` with `pip3 install requests`
 
 ## Install
+
+### Linux
 
 ```bash
 ./install.sh            # installs ~/.local/bin/micro-radar
@@ -38,7 +62,26 @@ Copyright (C) 2026 Ken Stephens
 micro-radar --demo
 ```
 
+### Windows
+
+No installer is required. From the repository folder:
+
+```bat
+pip install requests
+```
+
+### macOS
+
+No installer is required. From the repository folder:
+
+```bash
+pip3 install requests
+chmod +x micro-radar.command
+```
+
 ## Run
+
+### Linux
 
 ```bash
 python3 micro_radar.py --demo
@@ -47,9 +90,36 @@ python3 micro_radar.py --lat 47.4502 --lon -122.3088
 python3 micro_radar.py --credentials ~/.config/micro-radar-linux/credentials.json
 ```
 
+### Windows
+
+```bat
+python micro_radar.py --demo
+pythonw micro_radar.py
+```
+
+You can also double-click `micro-radar.bat`. The launcher prefers `pyw` /
+`pythonw` so the console window stays hidden, falls back to `py` / `python`,
+and passes through extra arguments such as `micro-radar.bat --demo`.
+
+### macOS
+
+```bash
+python3 micro_radar.py --demo
+python3 micro_radar.py
+```
+
+You can also double-click `micro-radar.command` in Finder, or run
+`./micro-radar.command --demo` from Terminal.
+
 The default home is Portland International Airport (PDX: `45.5898, -122.5951`,
-9 m). Settings persist in `~/.config/micro-radar-linux/config.json`. Override
-the home point with `--lat` / `--lon`, or edit the coordinates in Settings.
+9 m). Settings persist in:
+
+- Linux: `~/.config/micro-radar-linux/config.json`
+- Windows: `%APPDATA%\micro-radar-linux\config.json`
+- macOS: `~/Library/Application Support/micro-radar-linux/config.json`
+
+Override the home point with `--lat` / `--lon`, or edit the coordinates in
+Settings.
 
 ### CLI
 
@@ -76,18 +146,25 @@ in either of these ways:
 
 1. Pass `--lat` and `--lon` on the command line.
 2. Open Settings in the app and save latitude, longitude, and altitude.
-3. Edit `~/.config/micro-radar-linux/config.json`.
+3. Edit the platform config file:
+   - Linux: `~/.config/micro-radar-linux/config.json`
+   - Windows: `%APPDATA%\micro-radar-linux\config.json`
+   - macOS: `~/Library/Application Support/micro-radar-linux/config.json`
 
 Optional credentials:
 
 - **OpenSky Network** — download `credentials.json` from your OpenSky account
-  and pass `--credentials`, or place the file at
-  `~/.config/micro-radar-linux/credentials.json`. A template is in
-  `credentials.json.example`. Secrets are read from that file and never logged.
+  and pass `--credentials`, or place the file in the platform config directory
+  (`~/.config/micro-radar-linux/` on Linux,
+  `%APPDATA%\micro-radar-linux\` on Windows,
+  `~/Library/Application Support/micro-radar-linux/` on macOS). A template is
+  in `credentials.json.example`. Secrets are read from that file and never
+  logged.
 - **FlightAware AeroAPI** — save a key in Settings, pass `--flightaware-key`,
-  or set `FLIGHTAWARE_API_KEY`. The key is stored with mode `0600` and is
-  never logged. Monthly AeroAPI lookups are counted in
-  `~/.config/micro-radar-linux/usage.json`.
+  or set `FLIGHTAWARE_API_KEY`. On Linux and macOS the key is stored with
+  mode `0600`. On Windows the file uses standard user-profile permissions.
+  The key is never logged. Monthly AeroAPI lookups are counted in
+  `usage.json` in the same config directory.
 
 ## Data sources
 
@@ -119,6 +196,7 @@ page for that callsign.
 
 ```bash
 python3 -m unittest discover -s tests -v
+pytest tests -v
 ```
 
 ## Attribution
@@ -126,7 +204,8 @@ python3 -m unittest discover -s tests -v
 - Inspired by the HackerBox 131 Micro Radar project from
   [HackerBoxes](https://hackerboxes.com). See the
   [HackerBox 0131: Amberjack Instructable](https://www.instructables.com/HackerBox-0131-Amberjack/).
-  This repository is a clean-room Python/Tkinter rewrite for the Linux desktop.
+  This repository is a clean-room Python/Tkinter rewrite for Linux, Windows,
+  and macOS desktops.
   Credit for the original micro-radar firmware: Anthony Sturdy.
 - Live ADS-B aircraft data from [adsb.lol](https://adsb.lol), licensed under
   the Open Database License (ODbL).
@@ -135,12 +214,12 @@ python3 -m unittest discover -s tests -v
 
 ## License
 
-Micro Radar Linux is free software: you can redistribute it and/or modify it
+Micro Radar Desktop is free software: you can redistribute it and/or modify it
 under the terms of the **GNU General Public License v3.0** as published by
 the Free Software Foundation. See [`LICENSE`](LICENSE).
 
 ```
-Micro Radar Linux
+Micro Radar Desktop
 Copyright (C) 2026 Ken Stephens
 
 This program is free software: you can redistribute it and/or modify

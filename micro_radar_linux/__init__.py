@@ -1,6 +1,6 @@
-"""Linux desktop flight tracker inspired by micro-radar-CYD.
+"""Desktop flight tracker inspired by micro-radar-CYD.
 
-Micro Radar Linux
+Micro Radar Desktop
 Copyright (C) 2026 Ken Stephens
 
 This program is free software: you can redistribute it and/or modify

@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Flight Tracker
-Comment=Linux desktop micro-radar flight tracker
+Comment=Desktop micro-radar flight tracker
 Exec=micro-radar
 Icon=micro-radar
 Terminal=false

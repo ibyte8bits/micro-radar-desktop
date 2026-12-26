@@ -178,7 +178,7 @@ class RadarView(tk.Canvas):
                 text=text,
                 fill=theme.TEXT_DIM,
                 anchor="w",
-                font=("DejaVu Sans Mono", 8),
+                font=(theme.FONT_MONO, 8),
             )
 
     def _draw_crosshairs(self, cx: float, cy: float, radius: float) -> None:
@@ -193,7 +193,7 @@ class RadarView(tk.Canvas):
             self.create_line(cx, cy, x, y, fill="#072414")
 
     def _draw_compass(self, cx: float, cy: float, radius: float) -> None:
-        font = ("DejaVu Sans", 10, "bold")
+        font = (theme.FONT_UI, 10, "bold")
         labels = (("N", 0), ("E", 90), ("S", 180), ("W", 270))
         for text, angle in labels:
             theta = math.radians(angle)
@@ -236,7 +236,7 @@ class RadarView(tk.Canvas):
         self.create_oval(cx - 5, cy - 5, cx + 5, cy + 5, outline=theme.HOME, width=2)
         self.create_line(cx - 9, cy, cx + 9, cy, fill=theme.HOME)
         self.create_line(cx, cy - 9, cx, cy + 9, fill=theme.HOME)
-        self.create_text(cx + 12, cy + 12, text="HOME", fill=theme.HOME, anchor="w", font=("DejaVu Sans", 8))
+        self.create_text(cx + 12, cy + 12, text="HOME", fill=theme.HOME, anchor="w", font=(theme.FONT_UI, 8))
 
     def _draw_aircraft(
         self,
@@ -303,7 +303,7 @@ class RadarView(tk.Canvas):
                 text=label,
                 fill=theme.SELECT if selected else color,
                 anchor="nw",
-                font=("DejaVu Sans Mono", 8),
+                font=(theme.FONT_MONO, 8),
             )
         self._hit_points[icao] = (x, y)
 

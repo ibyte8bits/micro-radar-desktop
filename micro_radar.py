@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Entry point for the Linux micro-radar flight tracker.
+"""Entry point for the Micro Radar Desktop flight tracker.
 
-Micro Radar Linux
+Micro Radar Desktop
 Copyright (C) 2026 Ken Stephens
 
 This program is free software: you can redistribute it and/or modify
