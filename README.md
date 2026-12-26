@@ -1,12 +1,17 @@
-# Micro Radar Linux
+# Micro Radar Desktop
 
-Micro Radar Linux is a lightweight native desktop ADS-B flight radar
-scope written in Python and Tkinter. It was originally built for Linux
-desktops and also runs on Windows and macOS. It draws a classic radar
-display on a normal monitor or a Raspberry Pi screen, with altitude
-color-coded aircraft, a rotating sweep, and a nearby-traffic table. No
-SDR dongle is required: live positions come from public ADS-B network
-APIs.
+Micro Radar Desktop is a lightweight native desktop ADS-B flight radar
+scope for Linux, Windows, and macOS, written in Python and Tkinter. It
+draws a classic radar display on a normal monitor or a Raspberry Pi
+screen, with altitude color-coded aircraft, a rotating sweep, and a
+nearby-traffic table. No SDR dongle is required: live positions come
+from public ADS-B network APIs.
+
+The GitHub repository is
+[`ibyte8bits/micro-radar-desktop`](https://github.com/ibyte8bits/micro-radar-desktop).
+Existing installs keep the Python package `micro_radar_linux`, the
+`micro_radar.py` / `micro-radar` commands, and the `micro-radar-linux`
+config directory.
 
 Select a flight on the scope or in the table to look up origin and
 destination airports. Lookups use free route sources by default. An optional
@@ -199,8 +204,8 @@ pytest tests -v
 - Inspired by the HackerBox 131 Micro Radar project from
   [HackerBoxes](https://hackerboxes.com). See the
   [HackerBox 0131: Amberjack Instructable](https://www.instructables.com/HackerBox-0131-Amberjack/).
-  This repository is a clean-room Python/Tkinter rewrite for the Linux desktop
-  that also runs on Windows and macOS.
+  This repository is a clean-room Python/Tkinter rewrite for Linux, Windows,
+  and macOS desktops.
   Credit for the original micro-radar firmware: Anthony Sturdy.
 - Live ADS-B aircraft data from [adsb.lol](https://adsb.lol), licensed under
   the Open Database License (ODbL).
@@ -209,12 +214,12 @@ pytest tests -v
 
 ## License
 
-Micro Radar Linux is free software: you can redistribute it and/or modify it
+Micro Radar Desktop is free software: you can redistribute it and/or modify it
 under the terms of the **GNU General Public License v3.0** as published by
 the Free Software Foundation. See [`LICENSE`](LICENSE).
 
 ```
-Micro Radar Linux
+Micro Radar Desktop
 Copyright (C) 2026 Ken Stephens
 
 This program is free software: you can redistribute it and/or modify

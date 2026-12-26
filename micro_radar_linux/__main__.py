@@ -1,6 +1,6 @@
 """python -m micro_radar_linux
 
-Micro Radar Linux
+Micro Radar Desktop
 Copyright (C) 2026 Ken Stephens
 SPDX-License-Identifier: GPL-3.0-only
 """
