@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from micro_radar_linux.auth import CredentialsError, TokenManager, load_credentials_file
+from micro_radar_desktop.auth import CredentialsError, TokenManager, load_credentials_file
 
 
 class FakeResponse:

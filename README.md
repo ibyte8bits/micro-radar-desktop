@@ -9,9 +9,9 @@ from public ADS-B network APIs.
 
 The GitHub repository is
 [`ibyte8bits/micro-radar-desktop`](https://github.com/ibyte8bits/micro-radar-desktop).
-Existing installs keep the Python package `micro_radar_linux`, the
-`micro_radar.py` / `micro-radar` commands, and the `micro-radar-linux`
-config directory.
+The Python package is `micro_radar_desktop`. Launch commands stay
+`micro_radar.py` and `micro-radar`. An existing `micro-radar-linux`
+config folder is still picked up automatically.
 
 Select a flight on the scope or in the table to look up origin and
 destination airports. Lookups use free route sources by default. An optional
@@ -87,7 +87,7 @@ chmod +x micro-radar.command
 python3 micro_radar.py --demo
 python3 micro_radar.py                  # live traffic around the configured home
 python3 micro_radar.py --lat 47.4502 --lon -122.3088
-python3 micro_radar.py --credentials ~/.config/micro-radar-linux/credentials.json
+python3 micro_radar.py --credentials ~/.config/micro-radar-desktop/credentials.json
 ```
 
 ### Windows
@@ -114,9 +114,13 @@ You can also double-click `micro-radar.command` in Finder, or run
 The default home is Portland International Airport (PDX: `45.5898, -122.5951`,
 9 m). Settings persist in:
 
-- Linux: `~/.config/micro-radar-linux/config.json`
-- Windows: `%APPDATA%\micro-radar-linux\config.json`
-- macOS: `~/Library/Application Support/micro-radar-linux/config.json`
+- Linux: `~/.config/micro-radar-desktop/config.json`
+- Windows: `%APPDATA%\micro-radar-desktop\config.json`
+- macOS: `~/Library/Application Support/micro-radar-desktop/config.json`
+
+If the new folder does not exist yet, an existing `micro-radar-linux`
+config folder is still picked up automatically so saved home coordinates,
+API keys, and the usage counter stay in place.
 
 Override the home point with `--lat` / `--lon`, or edit the coordinates in
 Settings.
@@ -147,17 +151,17 @@ in either of these ways:
 1. Pass `--lat` and `--lon` on the command line.
 2. Open Settings in the app and save latitude, longitude, and altitude.
 3. Edit the platform config file:
-   - Linux: `~/.config/micro-radar-linux/config.json`
-   - Windows: `%APPDATA%\micro-radar-linux\config.json`
-   - macOS: `~/Library/Application Support/micro-radar-linux/config.json`
+   - Linux: `~/.config/micro-radar-desktop/config.json`
+   - Windows: `%APPDATA%\micro-radar-desktop\config.json`
+   - macOS: `~/Library/Application Support/micro-radar-desktop/config.json`
 
 Optional credentials:
 
 - **OpenSky Network** — download `credentials.json` from your OpenSky account
   and pass `--credentials`, or place the file in the platform config directory
-  (`~/.config/micro-radar-linux/` on Linux,
-  `%APPDATA%\micro-radar-linux\` on Windows,
-  `~/Library/Application Support/micro-radar-linux/` on macOS). A template is
+  (`~/.config/micro-radar-desktop/` on Linux,
+  `%APPDATA%\micro-radar-desktop\` on Windows,
+  `~/Library/Application Support/micro-radar-desktop/` on macOS). A template is
   in `credentials.json.example`. Secrets are read from that file and never
   logged.
 - **FlightAware AeroAPI** — save a key in Settings, pass `--flightaware-key`,

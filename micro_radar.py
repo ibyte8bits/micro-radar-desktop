@@ -17,7 +17,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
 
-from micro_radar_linux.__main__ import main
+from micro_radar_desktop.__main__ import main
 
 if __name__ == "__main__":
     main()

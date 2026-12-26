@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from micro_radar_linux.geo import (
+from micro_radar_desktop.geo import (
     bbox_for_radius,
     compass_label,
     destination_point,

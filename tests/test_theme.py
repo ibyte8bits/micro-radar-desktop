@@ -1,6 +1,6 @@
 import unittest
 
-from micro_radar_linux.theme import FONT_MONO, FONT_UI, fonts_for_platform
+from micro_radar_desktop.theme import FONT_MONO, FONT_UI, fonts_for_platform
 
 
 class ThemeFontTests(unittest.TestCase):

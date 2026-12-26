@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from micro_radar_linux.config import (
+from micro_radar_desktop.config import (
     DEFAULT_HOME_LAT,
     DEFAULT_HOME_LON,
     load_config_file,
@@ -14,7 +14,7 @@ from micro_radar_linux.config import (
     save_config,
     build_arg_parser,
 )
-from micro_radar_linux.units import km_to_nm
+from micro_radar_desktop.units import km_to_nm
 
 
 class ConfigTests(unittest.TestCase):
@@ -141,9 +141,10 @@ class ConfigTests(unittest.TestCase):
 
     def test_help_formats_platform_config_paths(self):
         help_text = build_arg_parser().format_help()
+        compact_help = "".join(help_text.split())
         self.assertIn("%APPDATA%", help_text)
         self.assertIn("Application Support", help_text)
-        self.assertIn("~/.config/micro-", help_text)
+        self.assertIn("~/.config/micro-radar-desktop/config.json", compact_help)
 
     def test_invalid_file_falls_back_to_defaults(self):
         with tempfile.TemporaryDirectory() as tmp:

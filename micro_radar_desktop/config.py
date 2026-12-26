@@ -12,7 +12,8 @@ from typing import Any, Dict, Optional
 
 from .units import AVIATION, METRIC, display_range_to_nm, normalize_units
 
-APP_DIR_NAME = "micro-radar-linux"
+APP_DIR_NAME = "micro-radar-desktop"
+LEGACY_APP_DIR_NAME = "micro-radar-linux"
 # Public default: Portland International Airport (PDX / KPDX).
 DEFAULT_HOME_LAT = 45.5898
 DEFAULT_HOME_LON = -122.5951
@@ -52,18 +53,28 @@ def _is_windows() -> bool:
     return os.name == "nt" or sys.platform == "win32"
 
 
-def config_dir() -> Path:
+def _platform_config_root() -> Path:
     xdg = os.environ.get("XDG_CONFIG_HOME")
     if xdg:
-        return Path(xdg).expanduser() / APP_DIR_NAME
+        return Path(xdg).expanduser()
     if _is_windows():
         appdata = str(os.environ.get("APPDATA") or "").strip()
         if appdata:
-            return Path(appdata) / APP_DIR_NAME
-        return Path.home() / "AppData" / "Roaming" / APP_DIR_NAME
+            return Path(appdata)
+        return Path.home() / "AppData" / "Roaming"
     if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / APP_DIR_NAME
-    return Path.home() / ".config" / APP_DIR_NAME
+        return Path.home() / "Library" / "Application Support"
+    return Path.home() / ".config"
+
+
+def config_dir() -> Path:
+    root = _platform_config_root()
+    preferred = root / APP_DIR_NAME
+    if not preferred.exists():
+        legacy = root / LEGACY_APP_DIR_NAME
+        if legacy.exists():
+            return legacy
+    return preferred
 
 
 def restrict_owner_permissions(path: Path) -> None:
@@ -209,9 +220,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--config",
         help=(
-            "Alternate config file path (default: ~/.config/micro-radar-linux/config.json "
-            "on Linux, %%APPDATA%%\\micro-radar-linux\\config.json on Windows, "
-            "~/Library/Application Support/micro-radar-linux/config.json on macOS)"
+            "Alternate config file path (default: ~/.config/micro-radar-desktop/config.json "
+            "on Linux, %%APPDATA%%\\micro-radar-desktop\\config.json on Windows, "
+            "~/Library/Application Support/micro-radar-desktop/config.json on macOS)"
         ),
     )
     parser.add_argument(

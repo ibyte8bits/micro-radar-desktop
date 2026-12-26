@@ -1,4 +1,4 @@
-"""python -m micro_radar_linux
+"""python -m micro_radar_desktop
 
 Micro Radar Desktop
 Copyright (C) 2026 Ken Stephens

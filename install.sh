@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PREFIX="${HOME}/.local"
 BIN_DIR="${PREFIX}/bin"
-SHARE_DIR="${PREFIX}/share/micro-radar-linux"
+SHARE_DIR="${PREFIX}/share/micro-radar-desktop"
 APP_DIR="${PREFIX}/share/applications"
 DESKTOP=0
 
@@ -50,8 +50,8 @@ print("Python", sys.version.split()[0], "with tkinter and requests")
 PY
 
 mkdir -p "${BIN_DIR}" "${SHARE_DIR}"
-rm -rf "${SHARE_DIR}/micro_radar_linux"
-cp -a "${ROOT}/micro_radar_linux" "${SHARE_DIR}/"
+rm -rf "${SHARE_DIR}/micro_radar_desktop"
+cp -a "${ROOT}/micro_radar_desktop" "${SHARE_DIR}/"
 cp -a "${ROOT}/micro_radar.py" "${SHARE_DIR}/micro_radar.py"
 chmod 755 "${SHARE_DIR}/micro_radar.py"
 cp -a "${ROOT}/share/micro-radar.svg" "${SHARE_DIR}/micro-radar.svg"

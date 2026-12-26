@@ -4,10 +4,10 @@ import time
 import unittest
 from unittest.mock import Mock
 
-from micro_radar_linux.app import RadarApp
-from micro_radar_linux.config import sanitize_config
-from micro_radar_linux.models import Aircraft, FetchResult
-from micro_radar_linux.routes import RouteLookupClient
+from micro_radar_desktop.app import RadarApp
+from micro_radar_desktop.config import sanitize_config
+from micro_radar_desktop.models import Aircraft, FetchResult
+from micro_radar_desktop.routes import RouteLookupClient
 
 
 class FakeResponse:
