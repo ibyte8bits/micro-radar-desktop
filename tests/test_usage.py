@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from micro_radar_linux.usage import FLIGHTAWARE_MONTHLY_LIMIT, UsageCounter
+from micro_radar_desktop.usage import FLIGHTAWARE_MONTHLY_LIMIT, UsageCounter
 
 
 class UsageTests(unittest.TestCase):

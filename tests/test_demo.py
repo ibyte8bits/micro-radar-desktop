@@ -1,8 +1,8 @@
 import unittest
 
-from micro_radar_linux.config import DEFAULT_HOME_LAT, DEFAULT_HOME_LON
-from micro_radar_linux.demo import DemoFeed
-from micro_radar_linux.geo import haversine_nm
+from micro_radar_desktop.config import DEFAULT_HOME_LAT, DEFAULT_HOME_LON
+from micro_radar_desktop.demo import DemoFeed
+from micro_radar_desktop.geo import haversine_nm
 
 
 class DemoTests(unittest.TestCase):

@@ -5,8 +5,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 import tempfile
 
-from micro_radar_linux.app import TABLE_COLUMNS
-from micro_radar_linux.routes import (
+from micro_radar_desktop.app import TABLE_COLUMNS
+from micro_radar_desktop.routes import (
     UNKNOWN_AIRPORT,
     RouteCache,
     RouteInfo,
@@ -20,7 +20,7 @@ from micro_radar_linux.routes import (
     plane_for_selection_lookup,
     planes_for_background_route_lookup,
 )
-from micro_radar_linux.usage import UsageCounter
+from micro_radar_desktop.usage import UsageCounter
 
 
 ROUTESET_PAYLOAD = [

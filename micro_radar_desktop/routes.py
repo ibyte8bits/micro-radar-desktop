@@ -21,7 +21,7 @@ ADSBDB_CALLSIGN_URL = "https://api.adsbdb.com/v0/callsign/{callsign}"
 FLIGHTAWARE_FLIGHTS_URL = "https://aeroapi.flightaware.com/aeroapi/flights/{callsign}"
 DEFAULT_TTL_S = 30 * 60
 DEFAULT_MISS_TTL_S = 5 * 60
-USER_AGENT = "micro-radar-linux/1.0 (desktop flight tracker)"
+USER_AGENT = "micro-radar-desktop/1.0 (desktop flight tracker)"
 AUTO_LOOKUP_ON_POLL = False
 
 

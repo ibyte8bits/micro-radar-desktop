@@ -9,6 +9,6 @@ the Free Software Foundation, version 3 of the License.
 """
 
 __version__ = "1.0.0"
-__app_name__ = "micro-radar-linux"
+__app_name__ = "micro-radar-desktop"
 __license__ = "GPL-3.0"
 __copyright__ = "Copyright (C) 2026 Ken Stephens"

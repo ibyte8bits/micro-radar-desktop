@@ -13,7 +13,7 @@ from .geo import bbox_for_radius, haversine_nm
 from .models import Aircraft, FetchResult
 from .parse import parse_adsb_payload, parse_opensky_payload
 
-USER_AGENT = "micro-radar-linux/1.0 (desktop flight tracker)"
+USER_AGENT = "micro-radar-desktop/1.0 (desktop flight tracker)"
 OPENSKY_STATES_URL = "https://opensky-network.org/api/states/all"
 ADSB_LOL_URL = "https://api.adsb.lol/v2/lat/{lat:.4f}/lon/{lon:.4f}/dist/{radius:.0f}"
 AIRPLANES_LIVE_URL = "https://api.airplanes.live/v2/point/{lat:.4f}/{lon:.4f}/{radius:.0f}"

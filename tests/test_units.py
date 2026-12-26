@@ -1,6 +1,6 @@
 import unittest
 
-from micro_radar_linux.units import (
+from micro_radar_desktop.units import (
     altitude_band,
     format_altitude,
     format_distance,

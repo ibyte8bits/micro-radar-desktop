@@ -1,12 +1,12 @@
 import unittest
 
-from micro_radar_linux.parse import (
+from micro_radar_desktop.parse import (
     parse_adsb_aircraft,
     parse_adsb_payload,
     parse_opensky_payload,
     parse_opensky_state,
 )
-from micro_radar_linux.units import ft_to_m, kt_to_mps
+from micro_radar_desktop.units import ft_to_m, kt_to_mps
 
 
 OPENSKY_ROW = [
