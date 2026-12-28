@@ -203,13 +203,102 @@ python3 -m unittest discover -s tests -v
 pytest tests -v
 ```
 
+## Android
+
+Micro Radar Android is a native Kotlin app in [`android/`](android/). Tkinter
+does not run on Android, so this is a separate Jetpack Compose client that
+reuses the same radar behaviour, ADS-B parsers, unit conversions, demo
+traffic, OpenSky OAuth2 flow, and route-lookup plausibility rules as the
+desktop app.
+
+Jetpack Compose was chosen so the radar scope, nearby-aircraft list, and
+settings can share one dark UI toolkit, draw the sweep and aircraft icons on
+a Compose `Canvas`, and adapt cleanly to portrait phones and landscape
+tablets.
+
+The Android app defaults to a 20 NM range, aviation units, a 10 s poll
+interval, and PDX (`45.5898, -122.5951`, 9 m) when GPS is unavailable or
+denied. Ground traffic is hidden until you enable it in Settings.
+
+### Requirements
+
+- Android Studio Ladybug or newer, or a command-line Android SDK
+- JDK 17 or 21
+- A phone or tablet running Android 8.0 (API 26) or newer
+
+### Build the debug APK
+
+```bash
+cd android
+./gradlew assembleDebug
+./gradlew test
+```
+
+The debug APK is written to
+`android/app/build/outputs/apk/debug/app-debug.apk`.
+
+### Install by sideloading
+
+1. Copy `app-debug.apk` to the device.
+2. On the phone, allow installs from the file manager or browser you use
+   (Settings → Apps → Special access → Install unknown apps).
+3. Open the APK and confirm the install.
+4. From a computer with USB debugging enabled:
+
+```bash
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+To start in offline demo mode:
+
+```bash
+adb shell am start -n org.ibyte8bits.microradar/.MainActivity --ez demo true
+```
+
+### Permissions
+
+- **Internet** — live ADS-B and route lookups
+- **Location** (fine and coarse) — optional phone GPS for the radar home
+  point. If you deny location, the scope stays on the public PDX default
+  until you enter manual coordinates in Settings.
+
+Location is used only on the device to centre the radar. It is not uploaded
+except as the latitude/longitude of the ADS-B query you already requested.
+
+### OpenSky credentials
+
+OpenSky OAuth2 client credentials can be entered in Settings (client ID and
+secret) or imported from the official `credentials.json` download
+(`clientId` / `clientSecret`). Secrets are stored with Android
+EncryptedSharedPreferences and are never written to logs.
+
+Without credentials, auto mode tries anonymous OpenSky and then falls back
+to `adsb.lol` and `airplanes.live`, matching the desktop client. Rate-limit
+responses honour `Retry-After` and the OpenSky backoff window. The bottom
+banner shows the active source, last update, aircraft count, home point,
+and any fallback notice.
+
+Origin and destination airports are looked up only when you tap a flight.
+Free-source routes are kept only when the aircraft is geographically
+plausible for that corridor.
+
+### Android tests
+
+```bash
+cd android
+./gradlew test
+```
+
+Unit tests cover OpenSky/ADS-B parsing, unit formatting, radar geometry,
+route plausibility, credential parsing, token caching, and demo traffic.
+
 ## Attribution
 
 - Inspired by the HackerBox 131 Micro Radar project from
   [HackerBoxes](https://hackerboxes.com). See the
   [HackerBox 0131: Amberjack Instructable](https://www.instructables.com/HackerBox-0131-Amberjack/).
-  This repository is a clean-room Python/Tkinter rewrite for Linux, Windows,
-  and macOS desktops.
+  This repository is a clean-room rewrite: a Python/Tkinter desktop app for
+  Linux, Windows, and macOS, plus a native Android client in `android/`.
   Credit for the original micro-radar firmware: Anthony Sturdy.
 - Live ADS-B aircraft data from [adsb.lol](https://adsb.lol), licensed under
   the Open Database License (ODbL).
