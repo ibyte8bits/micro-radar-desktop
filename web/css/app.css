@@ -1,0 +1,382 @@
+/*
+ * Micro Radar Web
+ * Copyright (C) 2026 Ken Stephens
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, version 3 of the License.
+ */
+
+:root {
+  --bg: #020805;
+  --panel: #07140c;
+  --panel-alt: #0b1c12;
+  --radar-bg: #031208;
+  --text: #b6f5c0;
+  --text-dim: #5f9a6c;
+  --text-bright: #e8ffe9;
+  --accent: #39ff6a;
+  --button: #12351c;
+  --button-active: #1d5a2e;
+  --entry: #041008;
+  --table-sel: #1b4d28;
+  --status: #041008;
+  --error: #ff6b6b;
+  --warn: #ffb347;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+
+#app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--safe-top) var(--safe-right) 0 var(--safe-left);
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px 6px;
+  align-items: flex-start;
+}
+
+.brand h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.range-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+button,
+select,
+input {
+  background: var(--button);
+  color: var(--text-bright);
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+button:active,
+select:focus,
+input:focus {
+  background: var(--button-active);
+  outline: none;
+}
+
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(200px, 46%) minmax(0, 1fr);
+  min-height: 0;
+  padding: 0 8px 4px;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.radar-pane {
+  background: var(--radar-bg);
+  border-radius: 10px;
+  min-height: 0;
+  position: relative;
+}
+
+#radar {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+}
+
+.side-pane {
+  background: var(--panel);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.side-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px 4px;
+  color: var(--accent);
+}
+
+.side-head h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.table-wrap {
+  overflow: auto;
+  flex: 1;
+  min-height: 120px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+th,
+td {
+  padding: 7px 6px;
+  text-align: center;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: var(--panel-alt);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+tbody tr:nth-child(even) {
+  background: #06140b;
+}
+
+tbody tr.selected {
+  background: var(--table-sel);
+  color: var(--text-bright);
+}
+
+.details-card {
+  background: var(--panel-alt);
+  margin: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.details-card h3 {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.details-card pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+}
+
+.details-card a {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--accent);
+}
+
+.details-card a[hidden] {
+  display: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 10px 8px;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+
+.status {
+  background: var(--status);
+  padding: 8px 10px calc(8px + var(--safe-bottom));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+.status.error {
+  color: var(--error);
+}
+
+.status.warn {
+  color: var(--warn);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--safe-top) 8px calc(8px + var(--safe-bottom));
+  z-index: 20;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.sheet {
+  width: min(560px, 100%);
+  max-width: 100%;
+  max-height: 92dvh;
+  overflow: auto;
+  overflow-x: hidden;
+  background: var(--panel);
+  border-radius: 14px 14px 10px 10px;
+  padding: 14px;
+}
+
+.sheet h2 {
+  margin: 0 0 6px;
+  color: var(--accent);
+}
+
+.sheet label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.sheet label,
+.sheet input,
+.sheet select,
+.sheet button {
+  max-width: 100%;
+}
+
+.sheet input,
+.sheet select {
+  background: var(--entry);
+  width: 100%;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+@media (min-width: 520px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.checks {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.checks label {
+  flex-direction: row;
+  align-items: center;
+}
+
+.hint {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (min-width: 860px) {
+  .layout {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(360px, 1.2fr) minmax(320px, 0.8fr);
+  }
+
+  .overlay {
+    align-items: center;
+  }
+
+  .brand h1 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 859px) {
+  .legend {
+    display: none;
+  }
+
+  .details-card {
+    margin: 4px 6px;
+    padding: 6px 8px;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .topbar {
+    padding: 4px 8px;
+  }
+
+  .layout {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .brand p,
+  .legend {
+    display: none;
+  }
+
+  .details-card pre {
+    max-height: 4.6em;
+    overflow: auto;
+  }
+}

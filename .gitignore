@@ -8,6 +8,7 @@ htmlcov/
 venv/
 *.png
 *.jpg
+!web/icons/*.png
 .DS_Store
 credentials.json
 config.json

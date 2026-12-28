@@ -196,6 +196,42 @@ corridor; otherwise Orig/Dest stay `---`.
 Select a flight and use **Open in FlightAware** to open the live FlightAware
 page for that callsign.
 
+## Web app (iPhone, iPad, and browsers)
+
+A mobile-first Progressive Web App lives in [`web/`](web/). It is a
+self-contained static site: upload that folder to any HTTPS host, including a
+subfolder of an existing site such as `https://www.example.com/radar/`. No
+app-store signing is required. On iPhone or iPad, open the HTTPS URL in
+Safari, tap Share, then **Add to Home Screen**.
+
+The web app uses the same radar, nearby-aircraft list, units, demo traffic,
+and source fallback as the desktop program. Default home is PDX
+(`45.5898, -122.5951`, 9 m) with a 20 NM range. Location can come from device
+GPS (with permission) or from Settings. OpenSky client ID and secret, if you
+use them, are stored only in that browser.
+
+Some ADS-B APIs do not allow cross-origin browser requests. The optional
+[`web/proxy.php`](web/proxy.php) script forwards a fixed allowlist of those
+APIs and is not an open proxy. Upload it with the rest of `web/` when the
+host supports PHP. Deployment notes for a subfolder on shared hosting are in
+[`web/DEPLOY.md`](web/DEPLOY.md).
+
+Serve locally with PHP so the proxy can run:
+
+```bash
+php -S 127.0.0.1:8080 -t web
+```
+
+Then open `http://127.0.0.1:8080/`. Use Settings → Source → `demo` if live
+feeds are unavailable.
+
+Web unit tests:
+
+```bash
+node --test web/tests/run.mjs
+php web/tests/test_proxy.php
+```
+
 ## Tests
 
 ```bash
