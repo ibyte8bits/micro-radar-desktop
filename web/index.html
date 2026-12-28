@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        var p = location.pathname;
+        if (!p.endsWith("/") && !/\.[a-z0-9]+$/i.test(p)) {
+          location.replace(p + "/" + location.search + location.hash);
+        }
+      })();
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#020805" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Radar" />
+    <meta name="description" content="Micro Radar flight tracker for iPhone, iPad, and desktop browsers." />
+    <title>Flight Tracker — micro-radar</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <h1>Flight Tracker</h1>
+          <p>micro-radar · inspired by micro-radar-CYD</p>
+        </div>
+        <div class="controls">
+          <label class="range-label">
+            Range
+            <select id="rangeSelect"></select>
+          </label>
+          <button type="button" id="unitsBtn">ft / kt / NM</button>
+          <button type="button" id="pauseBtn">Pause</button>
+          <button type="button" id="refreshBtn">Refresh</button>
+          <button type="button" id="settingsBtn">Settings</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="radar-pane" aria-label="Radar scope">
+          <canvas id="radar"></canvas>
+        </section>
+        <section class="side-pane">
+          <div class="side-head">
+            <h2>Nearby aircraft</h2>
+            <span id="listCount">0</span>
+          </div>
+          <div class="table-wrap">
+            <table id="aircraftTable">
+              <thead>
+                <tr>
+                  <th data-sort="callsign">Callsign</th>
+                  <th data-sort="orig">Orig</th>
+                  <th data-sort="dest">Dest</th>
+                  <th data-sort="alt">Alt</th>
+                  <th data-sort="spd">Speed</th>
+                  <th data-sort="hdg">Hdg</th>
+                </tr>
+              </thead>
+              <tbody id="aircraftBody"></tbody>
+            </table>
+          </div>
+          <div class="details-card">
+            <h3>Selected flight</h3>
+            <a id="flightawareLink" hidden target="_blank" rel="noopener noreferrer">Open in FlightAware</a>
+            <pre id="details">Tap an aircraft on the radar or in the list.</pre>
+          </div>
+          <div class="legend" aria-label="Altitude colors">
+            <span>Altitude</span>
+            <span style="color:#9aa0a6">● GND</span>
+            <span style="color:#ff7a45">● &lt;2k</span>
+            <span style="color:#ffd24a">● &lt;10k</span>
+            <span style="color:#7dff6b">● &lt;20k</span>
+            <span style="color:#4ad2ff">● &lt;30k</span>
+            <span style="color:#d28cff">● 30k+</span>
+          </div>
+        </section>
+      </main>
+
+      <footer id="status" class="status">Starting…</footer>
+    </div>
+
+    <div id="settingsOverlay" class="overlay" hidden>
+      <form id="settingsForm" class="sheet" autocomplete="off">
+        <h2>Radar Settings</h2>
+        <p class="hint">Settings and OpenSky credentials stay on this device and are never logged.</p>
+        <div class="grid">
+          <label>Home latitude <input id="latInput" inputmode="decimal" /></label>
+          <label>Home longitude <input id="lonInput" inputmode="decimal" /></label>
+          <label>Home altitude (m) <input id="altInput" inputmode="decimal" /></label>
+          <label>Radar range <input id="radiusInput" inputmode="decimal" /></label>
+          <label>Poll interval (s) <input id="intervalInput" inputmode="numeric" /></label>
+          <label>
+            Source
+            <select id="sourceInput">
+              <option value="auto">auto</option>
+              <option value="opensky">opensky</option>
+              <option value="adsb.lol">adsb.lol</option>
+              <option value="airplanes.live">airplanes.live</option>
+              <option value="demo">demo</option>
+            </select>
+          </label>
+          <label>
+            Units
+            <select id="unitsInput">
+              <option value="aviation">aviation</option>
+              <option value="metric">metric</option>
+            </select>
+          </label>
+          <label>
+            CORS proxy
+            <select id="proxyInput">
+              <option value="auto">auto</option>
+              <option value="always">always proxy</option>
+              <option value="never">direct only</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" id="gpsBtn">Use device GPS</button>
+        <p id="gpsStatus" class="hint"></p>
+        <label>OpenSky client ID <input id="openskyIdInput" /></label>
+        <label>OpenSky client secret <input id="openskySecretInput" type="password" /></label>
+        <label>airplanes.live API key (optional) <input id="airplanesKeyInput" type="password" /></label>
+        <div class="checks">
+          <label><input type="checkbox" id="sweepInput" /> Radar sweep</label>
+          <label><input type="checkbox" id="labelsInput" /> Aircraft labels</label>
+          <label><input type="checkbox" id="trailsInput" /> Position trails</label>
+          <label><input type="checkbox" id="groundInput" /> Show ground traffic</label>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" id="cancelSettings">Cancel</button>
+          <button type="submit">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
