@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Micro Radar Android
+  Copyright (C) 2026 Ken Stephens
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <style name="Theme.MicroRadar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#020805</item>
+        <item name="android:statusBarColor">#020805</item>
+        <item name="android:navigationBarColor">#020805</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

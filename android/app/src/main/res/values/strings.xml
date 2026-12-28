@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Micro Radar Android
+  Copyright (C) 2026 Ken Stephens
+  SPDX-License-Identifier: GPL-3.0-only
+-->
+<resources>
+    <string name="app_name">Micro Radar</string>
+</resources>
